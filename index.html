@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>且曼学院 · 2026 年终福利 & 2027 新年纳新</title>
-<link rel="preload" href="a/65a62236ec.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="a/815b09c8be.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="a/42de5866e1.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="a/7f78670616.jpg" as="image">
+<link rel="preload" href="a/f7bae4a2b0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="a/b8024de6fb.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="a/d634e0053d.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="a/7f78670616.jpg" as="image">
 <style>
-@font-face{font-family:NF;src:url(a/65a62236ec.woff2) format("woff2");font-display:swap}
-@font-face{font-family:NS;src:url(a/815b09c8be.woff2) format("woff2");font-display:swap}
-@font-face{font-family:ND;src:url(a/42de5866e1.woff2) format("woff2");font-display:swap}
+@font-face{font-family:NF;src:url(a/f7bae4a2b0.woff2) format("woff2");font-display:swap}
+@font-face{font-family:NS;src:url(a/b8024de6fb.woff2) format("woff2");font-display:swap}
+@font-face{font-family:ND;src:url(a/d634e0053d.woff2) format("woff2");font-display:swap}
 
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#110b08;--cream:#fff0d2;--gold:#f6bb6d;--soft:#d9c4a6;--line:rgba(246,187,109,.32);--ease:cubic-bezier(.2,.75,.2,1)}
-html,body{height:100%;background:#0b0705;overflow:hidden}
+html,body{height:100%;background:#0b0705;overflow:hidden}body{position:fixed;inset:0;touch-action:manipulation}
 body{font-family:NS,"Source Han Sans CN","PingFang SC",sans-serif;font-weight:500;color:var(--cream);-webkit-font-smoothing:antialiased;user-select:none}
 body.idle{cursor:none}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
@@ -265,7 +265,7 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const S=$$('.sl'),CH=['认识且曼','2026 我们做了什么','2027 预告','加入且曼'],stage=$('#stage'),lb=$('#lb'),dir=$('#dir');
 let cur=0,st=0,auto=null,Z=[],z=0,idleT;
 const max=i=>+(S[i].dataset.n||0);
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
+function fit(){const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,v=w<700&&h>w,k=v?Math.min(h/1920,w/1080):Math.min(w/1920,h/1080);stage.style.transform=`${v?'rotate(90deg) ':''}scale(${k}) translate(-50%,-50%)`}
 function go(i,s=0){cur=Math.max(0,Math.min(S.length-1,i));st=Math.max(0,Math.min(max(cur),s));$('#logo').classList.toggle('r',cur>0);S.forEach((e,j)=>e.classList.toggle('on',j==cur));
  const e=S[cur],base=e.dataset.base!==undefined;
  $$('[data-i]',e).forEach(b=>{const v=+b.dataset.i;b.classList.toggle('act',b.closest('[data-cum]')?v<=st:base?v==st:st>0&&v==st)});
